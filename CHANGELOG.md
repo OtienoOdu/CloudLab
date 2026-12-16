@@ -2,6 +2,11 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.5.0] — Native Android In-App OTA Updates & Unified Offline Poppins Typography
+
+- **Native Android In-App OTA Auto-Updater (`AndroidUpdaterPlugin.java` + `android-latest.json`)**: CloudLab Mobile for Android now checks `OtienoOdu/CloudLab` GitHub Releases automatically on launch and via **Activity -> App Updates (OTA)**, displays an in-app update banner and rendered Markdown changelog, streams the APK directly from GitHub with live progress, verifies its **SHA-256** digest natively in Java before launching Android's in-place package installer, and guides you through the one-time "Install unknown apps" permission when needed.
+- **Unified Self-Hosted Offline Poppins Typography**: Bundled `@fontsource/poppins` (400/500/600/700 Latin `.woff2`) offline into both CloudLab Desktop and CloudLab Mobile (Android/iOS/PWA) so every device renders the exact same crisp **Poppins** typeface across the entire UI (with `tabular-nums` alignment for telemetry/IPs), while keeping the real Ubuntu **SSH / Shell Terminal (`xterm.js`)** strictly monospace (`JetBrains Mono` / `Cascadia Code` / `Consolas`).
+
 ## [1.4.2] — Persistent Mobile Sessions & Android 15 Safe-Area Layout Fix
 
 - **Persistent Mobile Pairing Across Lock Screen, App Switching & Offline Travel**: Fixed an issue where waking from Android Doze or switching apps could queue a stale timestamp and clear the pairing session. Mobile now pauses polling while backgrounded, auto-retries expired timestamps once transparently, mirrors pairing to both `localStorage` and IndexedDB, caches last fleet state offline, auto-reconnects live WebSockets on foreground resume, and only unpairs when explicitly revoked on Desktop. Desktop timestamp tolerance widened to `±120s` (with `250s` anti-replay nonce cache).
