@@ -10,7 +10,7 @@
 
 > **Build, deploy, stage on real HTTPS domains, break, monitor, and debug real Ubuntu Server virtual machines locally on your PC — with zero cloud billing.**
 
-**[Download CloudLab v1.4.0 for Windows x64 + Android APK](https://github.com/OtienoOdu/CloudLab/releases/latest)** · **[MCP & AI Agent Guide](./docs/MCP_GUIDE.md)** · **[Security Policy](./SECURITY.md)** · **[Source Code (`CloudLab-Dev`)](https://github.com/OtienoOdu/CloudLab-Dev)**
+**[Download CloudLab v1.4.0 for Windows x64 + Android APK](https://github.com/OtienoOdu/CloudLab/releases/latest)** · **[Mobile Companion Guide](./docs/MOBILE_COMPANION_GUIDE.md)** · **[MCP & AI Agent Guide](./docs/MCP_GUIDE.md)** · **[Security Policy](./SECURITY.md)** · **[Source Code (`CloudLab-Dev`)](https://github.com/OtienoOdu/CloudLab-Dev)**
 
 ---
 
@@ -187,7 +187,8 @@ Read the full details in **[SECURITY.md](./SECURITY.md)**.
 
 ## Documentation & Links
 
-- **[MCP & AI Agent Automation Guide](./docs/MCP_GUIDE.md)** — Setup & 24-tool reference
+- **[Mobile Companion Guide (Android APK + iOS + Relay)](./docs/MOBILE_COMPANION_GUIDE.md)** — Pairing, [`mobile/CloudLab-Companion-v1.4.0-android.apk`](./mobile/CloudLab-Companion-v1.4.0-android.apk), [`mobile-app/`](./mobile-app/), and [`relay/`](./relay/)
+- **[MCP & AI Agent Automation Guide](./docs/MCP_GUIDE.md)** — Setup & MCP tool reference
 - **[Cloudflare Tunnel & Strict CSP Guide](./docs/CLOUDFLARE_CSP_GUIDE.md)** — Fixing `beacon.min.js` CSP blocks
 - **[Changelog](./CHANGELOG.md)** — Version history & v1.0.0 release notes
 - **[Security Policy](./SECURITY.md)** — Hardening architecture & vulnerability reporting
