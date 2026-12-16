@@ -2,6 +2,11 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.4.2] — Persistent Mobile Sessions & Android 15 Safe-Area Layout Fix
+
+- **Persistent Mobile Pairing Across Lock Screen, App Switching & Offline Travel**: Fixed an issue where waking from Android Doze or switching apps could queue a stale timestamp and clear the pairing session. Mobile now pauses polling while backgrounded, auto-retries expired timestamps once transparently, mirrors pairing to both `localStorage` and IndexedDB, caches last fleet state offline, auto-reconnects live WebSockets on foreground resume, and only unpairs when explicitly revoked on Desktop. Desktop timestamp tolerance widened to `±120s` (with `250s` anti-replay nonce cache).
+- **Android 15 System Bar & Camera Cutout Inset Fix**: Added native `ViewCompat.setOnApplyWindowInsetsListener` (`systemBars | displayCutout | ime`) in `MainActivity.java` plus safe-area `100dvh` flex layout in `MobileApp.tsx` so the top header never overlaps the phone clock/battery bar and the bottom nav & AI composer never collide with gesture bars or the soft keyboard.
+
 ## [1.4.1] — Instant-Scan Compact QR Pairing & Smarter Wi-Fi LAN Detection
 
 - **7x Simpler, Instant-Scan QR Codes**: Replaced dense ~385-character Version 15 pairing QR codes with ultra-compact ~50-character Version 3 QR codes (`/?p=<22-char 128-bit token>`) rendered at pure `#000000` on `#ffffff` with crisp pixelated scaling and Error Correction Level L. Phones scan them instantaneously from normal viewing distance while preserving full ECDSA P-256 + 6-digit SAS MITM verification via `/api/pair/info/{token}`.
