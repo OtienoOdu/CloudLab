@@ -2,6 +2,16 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.2.0] — Railway UI Overhaul, TanStack Tables & Ctrl+K Command Palette
+
+### Complete UI & Legibility Overhaul (shadcn/ui + TanStack Table + cmdk)
+- **Railway Obsidian & Daylight Color System**: Redesigned dark (`#0f0f14` obsidian canvas, subtle dot-grid backdrop, `#15151c` surfaces, crisp `#7c3aed` / `#a78bfa` violet accents) and light themes engineered for WCAG AA/AAA readability across all 18 screens.
+- **Full shadcn/ui Component Kit (Radix UI)**: Upgraded dialogs, row action dropdown menus, switches, progress meters, tabs, and tooltips with complete keyboard navigation.
+- **TanStack Table v8 Data Tables**: Sortable, searchable, paginated resource tables across **Overview**, **Droplets**, **Domains**, and **Activity & Audit Log**.
+- **Global `Ctrl+K` Command Palette (`cmdk`)**: Jump straight to any Droplet, launch an SSH Terminal, run quick actions, sync VMs, check OTA updates, toggle Ask AI, or switch themes from anywhere.
+- **Official CloudLab Cloud Icon**: High-resolution multi-size Windows `.ico`, desktop window, taskbar, installer, and favicon icons matching the in-app CloudLab logo.
+- **Support CloudLab (Settings)**: Added an optional donation card in Settings (`$5`–`$100` presets + custom amount adjuster).
+
 ## [1.1.0] — OTA Auto-Updates & Multi-Registrar Domains
 
 ### Over-the-Air (OTA) Automatic Updates & Changelog
