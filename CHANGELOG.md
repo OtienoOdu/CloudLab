@@ -2,6 +2,16 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.3.0] — Hardened Native Tool-Calling AI Assistant & Windows Icon Fix
+
+### Next-Generation Native Tool-Calling AI Assistant (34 Full-App Tools)
+- **Full Platform Control from Chat**: Ask AI natively operates every CloudLab capability — Droplets, Domains, Cloudflare Zones/DNS/Tunnels, Porkbun/DigitalOcean/GoDaddy DNS APIs, Manual DNS guides, Nginx + Let's Encrypt Certbot SSL, Zero-Cloudflare tunnels (Tailscale Funnel, ngrok, Pinggy, SSH Relay, local custom domains), Full-Stack Deployments, UFW & Cloud Firewalls, Snapshots, VDI Volumes, SSH Keys, Learning Lab, and safe Ubuntu diagnostics.
+- **Multi-Step Streaming Harness & Rich Markdown UI**: Live SSE/NDJSON streaming across Gemini, OpenAI, Anthropic, OpenRouter, Groq, Ollama, and OpenAI-Compatible endpoints with a Stop button, collapsible live tool traces, persistent SQLite threads, expandable wide reading mode, and formatted GFM Markdown tables, headings, callouts, and copyable code blocks.
+- **Defense-in-Depth BYOK Security**: Windows DPAPI + `Zeroizing` RAM wiping, official provider host pinning, zero HTTP redirects, mandatory outbound secret & pattern redaction firewall, anti-spoofing verified parameter approval cards, secret-blind inline DPAPI Vault Cards, Local-Only privacy lock, Test Connection, and Revoke Key controls.
+
+### Windows Taskbar & Installer Logo Fix
+- Wired `{{installer_icon}}` for the NSIS installer & uninstaller, applied explicit high-DPI `WM_SETICON` runtime taskbar icon binding on startup, and added `SHChangeNotify` Windows Explorer icon-cache flushing on install and OTA upgrade.
+
 ## [1.2.0] — Railway UI Overhaul, TanStack Tables & Ctrl+K Command Palette
 
 ### Complete UI & Legibility Overhaul (shadcn/ui + TanStack Table + cmdk)
