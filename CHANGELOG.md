@@ -2,6 +2,12 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.4.1] — Instant-Scan Compact QR Pairing & Smarter Wi-Fi LAN Detection
+
+- **7x Simpler, Instant-Scan QR Codes**: Replaced dense ~385-character Version 15 pairing QR codes with ultra-compact ~50-character Version 3 QR codes (`/?p=<22-char 128-bit token>`) rendered at pure `#000000` on `#ffffff` with crisp pixelated scaling and Error Correction Level L. Phones scan them instantaneously from normal viewing distance while preserving full ECDSA P-256 + 6-digit SAS MITM verification via `/api/pair/info/{token}`.
+- **Smarter Real Wi-Fi LAN IP Priority**: Filtered out unreachable VirtualBox Host-Only (`192.168.56.*`), Cloudflare WARP (`172.16.0.2`), WSL, Hyper-V, and Docker virtual bridge interfaces so your real Wi-Fi/Ethernet LAN IP (`192.168.x.x`) is automatically selected first.
+- **Improved Android Camera Autofocus & Decoder**: Enabled continuous autofocus and dual-polarity `jsQR` scanning inside the native Android Companion app (`versionCode 2` — upgrades cleanly over v1.4.0).
+
 ## [1.4.0] — Native Mobile Companion App (Android APK + iOS) & Zero-Trust Remote Bridge
 
 ### Native Mobile Companion App & Embedded PWA
