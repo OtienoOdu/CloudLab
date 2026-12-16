@@ -2,15 +2,15 @@
 
 **Native Windows Desktop Cloud Infrastructure Simulator & Local Full-Stack Deployment Platform**
 
-[![Release](https://img.shields.io/badge/release-v1.3.0-7C3AED?style=flat-square)](https://github.com/OtienoOdu/CloudLab/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6?style=flat-square)](https://github.com/OtienoOdu/CloudLab/releases/latest)
+[![Release](https://img.shields.io/badge/release-v1.4.0-7C3AED?style=flat-square)](https://github.com/OtienoOdu/CloudLab/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%2B%20Android%20Companion-0078D6?style=flat-square)](https://github.com/OtienoOdu/CloudLab/releases/latest)
 [![Virtualization](https://img.shields.io/badge/engine-VirtualBox%20%2B%20Ubuntu%20LTS-E95420?style=flat-square)](https://www.virtualbox.org/)
 [![MCP Ready](https://img.shields.io/badge/AI%20Agents-MCP%20Server%20(28%20Tools)-10B981?style=flat-square)](./docs/MCP_GUIDE.md)
 [![License](https://img.shields.io/badge/license-MIT-6B7280?style=flat-square)](./LICENSE)
 
 > **Build, deploy, stage on real HTTPS domains, break, monitor, and debug real Ubuntu Server virtual machines locally on your PC — with zero cloud billing.**
 
-**[Download CloudLab v1.3.0 for Windows x64](https://github.com/OtienoOdu/CloudLab/releases/latest)** · **[MCP & AI Agent Guide](./docs/MCP_GUIDE.md)** · **[Security Policy](./SECURITY.md)** · **[Source Code (`CloudLab-Dev`)](https://github.com/OtienoOdu/CloudLab-Dev)**
+**[Download CloudLab v1.4.0 for Windows x64 + Android APK](https://github.com/OtienoOdu/CloudLab/releases/latest)** · **[MCP & AI Agent Guide](./docs/MCP_GUIDE.md)** · **[Security Policy](./SECURITY.md)** · **[Source Code (`CloudLab-Dev`)](https://github.com/OtienoOdu/CloudLab-Dev)**
 
 ---
 
@@ -84,7 +84,12 @@ flowchart TD
 - **Strict CSP & Cloudflare Edge Doctor**: Automatically detects Content-Security-Policy conflicts with Cloudflare Web Analytics (`beacon.min.js`) and guides you through clean fixes ([see Cloudflare CSP Guide](./docs/CLOUDFLARE_CSP_GUIDE.md)).
 - **Survives Closing CloudLab & Reboots**: Because Docker containers (`restart: unless-stopped`), tunnel daemons, `ufw`, swapfile, and egress isolation run as persistent Ubuntu systemd services, closing or updating CloudLab keeps your staged domain live.
 
-### 4. Automatic OTA Updates (Ed25519 Signed) & Changelog
+### 4. Native Mobile Companion App (Android APK + iOS) & Zero-Trust Remote Bridge
+- **Monitor & Control from Your Phone**: Install `CloudLab-Companion-v1.4.0-android.apk` (or connect via embedded mobile PWA / iOS Xcode project) to monitor live Droplet CPU/RAM/disk metrics, toggle your **1-Tap Public Tunnel Kill Switch**, take snapshots, verify domains, and chat with **CloudLab AI** remotely.
+- **Zero-Password QR + 6-Digit SAS Pairing**: Enable the Remote Companion Bridge in **Settings -> Mobile Companion** (OFF by default), scan the 120-second QR code using the built-in in-app Camera QR Scanner, confirm the matching 6-digit SAS code on Desktop, and assign granular `monitor` / `operator` / `admin` scopes with 1-click revocation.
+- **Per-Request ECDSA P-256 Cryptography**: Every request is cryptographically signed with a `±45s` window and anti-replay nonce cache, never exposes Desktop DPAPI vault secrets, and works over local Wi-Fi, Tailscale, Cloudflare Tunnel, or the included self-hostable Cloudflare Workers Zero-Knowledge Relay.
+
+### 5. Automatic OTA Updates (Ed25519 Signed) & Changelog
 - Automatically checks `OtienoOdu/CloudLab` GitHub Releases on launch and every 6 hours via `latest.json`, streams Ed25519-verified updates in the background, renders the full release changelog in-app, and performs passive upgrades preserving your CLI/MCP component selections while running VMs stay online.
 
 ### 4. DigitalOcean Pre-Flight Audit & Production Export
@@ -116,14 +121,15 @@ flowchart TD
 
 1. **Install Oracle VirtualBox** (if not already installed): [Download VirtualBox](https://www.virtualbox.org/wiki/Downloads).
 2. **Download the Official Installer** from the [Releases page](https://github.com/OtienoOdu/CloudLab/releases/latest):
-   - `CloudLab_1.3.0_x64-setup.exe`
+   - `CloudLab_1.4.0_x64-setup.exe` *(Windows Desktop Installer)*
+   - `CloudLab-Companion-v1.4.0-android.apk` *(Optional Native Android Mobile Companion)*
    - `SHA256SUMS.txt`
 3. **Verify Integrity (Recommended)**:
    ```powershell
-   Get-FileHash .\CloudLab_1.3.0_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\CloudLab_1.4.0_x64-setup.exe -Algorithm SHA256
    ```
    Compare the output against `SHA256SUMS.txt` from the release page.
-4. **Run `CloudLab_1.3.0_x64-setup.exe`**:
+4. **Run `CloudLab_1.4.0_x64-setup.exe`**:
    During setup, the **Choose CloudLab Components** page lets you choose which bundled tools to install:
    - **CloudLab Desktop Application** *(Required)* — Native Windows UI & virtualization manager
    - **CloudLab MCP Server (`cloudlab-mcp.exe`)** *(Recommended)* — Lets AI agents automate CloudLab

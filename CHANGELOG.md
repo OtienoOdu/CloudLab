@@ -2,6 +2,15 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.4.0] — Native Mobile Companion App (Android APK + iOS) & Zero-Trust Remote Bridge
+
+### Native Mobile Companion App & Embedded PWA
+- **Installable Native Android App (`CloudLab-Companion-v1.4.0-android.apk`) + iOS Xcode Project**: Monitor your local Ubuntu Droplets, host CPU/RAM/disk headroom, live domains, and deployments right from your phone, complete with a built-in live **Camera QR Scanner** (hardware `BarcodeDetector` + offline `jsQR` fallback + torch toggle), official CloudLab cloud launcher icon, and dark edge-to-edge UI.
+- **Zero-Password Cryptographic Pairing (QR + 6-Digit SAS)**: Pair phones in seconds via a 120-second one-time 256-bit CSPRNG QR token and visual 6-digit Short Authentication String (`XXX-XXX`) confirmation on Desktop.
+- **Per-Request ECDSA P-256 Security & 3-Tier Scopes**: Desktop stores a persistent DPAPI-encrypted P-256 identity key and verifies every mobile REST and WebSocket call over `METHOD\nPATH\nTIMESTAMP_MS\nNONCE\nSHA256(BODY)` with `±45s` replay window, 90-second nonce cache, per-IP rate limiting, strict native Capacitor WebView CORS, and editable `monitor` / `operator` / `admin` scopes plus instant 1-click device revocation.
+- **Remote Operations & Pocket CloudLab AI**: Includes a **1-Tap Public Tunnel Kill Switch**, Droplet power controls, VirtualBox snapshots, safe in-VM Ubuntu diagnostics (`vm_inspect`), live domain verification, and full **Pocket CloudLab AI** chat with rich Markdown and Approve/Decline tool action cards.
+- **Secret-Blind by Construction & Optional Zero-Knowledge Relay**: Mobile clients never receive DPAPI vault secrets, AI API keys, Cloudflare/DNS tokens, or SSH private keys. Includes a self-hostable Cloudflare Workers + Durable Objects Hibernatable WebSockets relay (`relay/`) for 4G/5G remote access with zero router port forwarding.
+
 ## [1.3.0] — Hardened Native Tool-Calling AI Assistant & Windows Icon Fix
 
 ### Next-Generation Native Tool-Calling AI Assistant (34 Full-App Tools)
