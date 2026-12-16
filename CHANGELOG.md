@@ -2,6 +2,21 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.1.0] — OTA Auto-Updates & Multi-Registrar Domains
+
+### Over-the-Air (OTA) Automatic Updates & Changelog
+- **Automatic GitHub Release Updates**: CloudLab checks `OtienoOdu/CloudLab` automatically on startup and every 6 hours via GitHub's direct CDN (`latest.json`) with zero API rate-limit issues.
+- **Ed25519 Cryptographic Verification**: Every OTA installer is cryptographically verified against CloudLab's embedded Ed25519 public key before execution.
+- **Background Auto-Download & Live Changelog**: Streams signed updates in the background with a header notification pill, live progress bar, full rendered Markdown changelog, active-task safety guard, and passive NSIS upgrade (`/P /UPDATE /R`) that preserves your CLI/MCP component choices while keeping running Ubuntu VMs & tunnels online.
+
+### Multi-Registrar Domains & Zero-Cloudflare Tunnels
+- **Use Domains from Any Registrar**: Attach domains bought from **Namecheap, GoDaddy, Porkbun, Hostinger, DigitalOcean DNS, AWS Route 53, Squarespace**, or any other registrar to CloudLab Droplets.
+- **Native Multi-Registrar DNS APIs**: Full DNS record CRUD (`A`, `AAAA`, `CNAME`, `TXT`) for **Porkbun**, **DigitalOcean DNS**, and **GoDaddy** (DPAPI-encrypted credentials) alongside Cloudflare.
+- **Registrar-Specific Manual DNS & NS-Switch Wizard**: Generates exact copyable DNS rows for every mapped hostname plus a 2-minute Cloudflare Nameserver delegation guide (keep domain billing at your original registrar).
+- **Zero-Cloudflare Public Tunnels**: Run **Tailscale Funnel**, **ngrok** (custom CNAME or free HTTPS URL), **Pinggy** (zero-install SSH HTTPS), or a **Self-Hosted SSH Relay VPS** as persistent systemd services inside Ubuntu.
+- **Local Custom Domains & Automated Let's Encrypt SSL**: Instant offline `.nip.io` / local-hosts Nginx virtual hosts, plus one-click validated **Nginx + Certbot (`certbot --nginx`)** HTTPS certificates for public IP / remote servers.
+- **28 MCP Tools & Upgraded CLI**: Added `cloudlab_dns_provider_records`, `cloudlab_manual_dns_guide`, `cloudlab_provision_nginx_ssl`, and `cloudlab_setup_external_tunnel` plus matching `cloudlab-cli` commands.
+
 ## [1.0.0] — Official Public Release
 
 First official public release of **CloudLab** for Windows 10/11 x64 (`CloudLab_1.0.0_x64-setup.exe`), featuring hardened security, fast full-stack deployments, public Cloudflare Tunnel staging, and native AI agent integration via MCP and CLI.

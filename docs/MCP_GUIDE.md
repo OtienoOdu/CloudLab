@@ -2,7 +2,7 @@
 
 CloudLab ships with two native automation binaries installed alongside the desktop application (selectable in the Windows installer's **Choose Components** step):
 
-1. **`cloudlab-mcp.exe`** — Standard **Model Context Protocol (MCP)** stdio server exposing **24 typed tools** to any MCP-compatible AI agent (**Antigravity**, **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, **Cline**, **VS Code Copilot MCP**, etc.).
+1. **`cloudlab-mcp.exe`** — Standard **Model Context Protocol (MCP)** stdio server exposing **28 typed tools** to any MCP-compatible AI agent (**Antigravity**, **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, **Cline**, **VS Code Copilot MCP**, etc.).
 2. **`cloudlab-cli.exe`** — Deterministic JSON **Headless CLI** for PowerShell scripts, CI/CD jobs, and terminal-capable agents.
 
 Both binaries share the exact same live SQLite database and Windows DPAPI secret vault as **CloudLab Desktop** (`%LOCALAPPDATA%\CloudLab\cloudlab.db`), so every Droplet, project, secret, deployment, and Cloudflare Tunnel created by an AI agent appears immediately in the CloudLab UI.
@@ -47,7 +47,7 @@ claude mcp add cloudlab -- cloudlab-mcp.exe
 
 ---
 
-## Complete MCP Tool Reference (24 Tools)
+## Complete MCP Tool Reference (28 Tools)
 
 ### Host, Droplet Lifecycle & Security
 | Tool | Description |
@@ -83,7 +83,11 @@ claude mcp add cloudlab -- cloudlab-mcp.exe
 | `cloudlab_cloudflare_setup_tunnel` | Create a Cloudflare Tunnel, configure DNS CNAME records, and install pinned `cloudflared` (`2026.12.0`, SHA-256 verified) with `chmod 600 --token-file`. |
 | `cloudlab_tunnel_toggle` | Pause or resume public Cloudflare Tunnel exposure on a Droplet (1-click Public Access Kill Switch). |
 | `cloudlab_cloudflare_optimize_csp` | Disable Cloudflare Rocket Loader and Email Obfuscation on a zone to prevent edge injections colliding with strict CSP headers. |
-| `cloudlab_domain_verify` | Run live DNS (`1.1.1.1` DoH), proxy-aware origin, `cloudflared`, public HTTPS, and Cloudflare Edge/CSP compatibility checks. |
+| `cloudlab_domain_verify` | Run live DNS (`1.1.1.1` DoH + NS check), proxy-aware origin, `cloudflared`, public HTTPS, and Cloudflare Edge/CSP compatibility checks. |
+| `cloudlab_dns_provider_records` | List, upsert, or delete live DNS records on non-Cloudflare registrars (`porkbun`, `digitalocean`, `godaddy`). |
+| `cloudlab_manual_dns_guide` | Generate registrar-specific copyable DNS records and NS-switch guides for Namecheap, GoDaddy, Porkbun, Hostinger, Route 53, Squarespace, or Generic registrars. |
+| `cloudlab_provision_nginx_ssl` | Provision validated Nginx virtual hosts inside Ubuntu for any domain with optional auto-renewing Let's Encrypt HTTPS (`certbot --nginx`). |
+| `cloudlab_setup_external_tunnel` | Expose a local Droplet without Cloudflare using `local_domain` (`.nip.io`/Nginx), `tailscale_funnel`, `ngrok`, `pinggy`, or `custom_relay` (SSH reverse tunnel). |
 
 ---
 

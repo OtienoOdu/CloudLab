@@ -2,15 +2,15 @@
 
 **Native Windows Desktop Cloud Infrastructure Simulator & Local Full-Stack Deployment Platform**
 
-[![Release](https://img.shields.io/badge/release-v1.0.0-111827?style=flat-square)](https://github.com/OtienoOdu/CloudLab/releases/latest)
+[![Release](https://img.shields.io/badge/release-v1.1.0-111827?style=flat-square)](https://github.com/OtienoOdu/CloudLab/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6?style=flat-square)](https://github.com/OtienoOdu/CloudLab/releases/latest)
 [![Virtualization](https://img.shields.io/badge/engine-VirtualBox%20%2B%20Ubuntu%20LTS-E95420?style=flat-square)](https://www.virtualbox.org/)
-[![MCP Ready](https://img.shields.io/badge/AI%20Agents-MCP%20Server%20(24%20Tools)-10B981?style=flat-square)](./docs/MCP_GUIDE.md)
+[![MCP Ready](https://img.shields.io/badge/AI%20Agents-MCP%20Server%20(28%20Tools)-10B981?style=flat-square)](./docs/MCP_GUIDE.md)
 [![License](https://img.shields.io/badge/license-MIT-6B7280?style=flat-square)](./LICENSE)
 
 > **Build, deploy, stage on real HTTPS domains, break, monitor, and debug real Ubuntu Server virtual machines locally on your PC — with zero cloud billing.**
 
-**[Download CloudLab v1.0.0 for Windows x64](https://github.com/OtienoOdu/CloudLab/releases/latest)** · **[MCP & AI Agent Guide](./docs/MCP_GUIDE.md)** · **[Security Policy](./SECURITY.md)** · **[Source Code (`CloudLab-Dev`)](https://github.com/OtienoOdu/CloudLab-Dev)**
+**[Download CloudLab v1.1.0 for Windows x64](https://github.com/OtienoOdu/CloudLab/releases/latest)** · **[MCP & AI Agent Guide](./docs/MCP_GUIDE.md)** · **[Security Policy](./SECURITY.md)** · **[Source Code (`CloudLab-Dev`)](https://github.com/OtienoOdu/CloudLab-Dev)**
 
 ---
 
@@ -76,11 +76,16 @@ flowchart TD
 - **Managed Nginx Reverse Proxy**: Generates, validates (`nginx -t`), reloads, and supports rollback for multi-service routing, SPA fallback, WebSockets, and API subpaths.
 - **DPAPI-Encrypted Environment Vault**: Manage `development`, `staging`, and `production` `.env` variables securely encrypted at rest using Windows DPAPI (`CryptProtectData`), pushed straight into restricted `0600` files inside the VM.
 
-### 3. Real Public HTTPS Staging via Cloudflare Tunnel
-- **Zero Router Port Forwarding**: Expose your local Ubuntu VM on your real custom domain (e.g. `staging.example.com`) using an outbound-only `cloudflared` systemd daemon running inside the VM.
-- **Automated DNS & Routing**: Discover Cloudflare zones, inspect/manage DNS records, create tunnels, map hostnames to internal ports/Nginx, and verify live HTTPS reachability.
+### 3. Multi-Registrar Domains, Zero-Cloudflare Tunnels & Automatic HTTPS
+- **Works with Any Domain Registrar**: Connect domains purchased from **Cloudflare, Namecheap, GoDaddy, Porkbun, Hostinger, DigitalOcean DNS, AWS Route 53, Squarespace**, or any other registrar.
+- **Native DNS APIs + Registrar-Specific Guides**: Manage live DNS records directly inside CloudLab for **Cloudflare**, **Porkbun**, **DigitalOcean DNS**, and **GoDaddy**, or use the guided copy-paste DNS & 2-minute Nameserver Switch wizard for any registrar.
+- **Cloudflare Tunnel + Zero-Cloudflare Tunnel Backends**: Expose local Ubuntu VMs over HTTPS with zero router port forwarding via **Cloudflare Tunnel**, **Tailscale Funnel**, **ngrok** (custom CNAME or free URL), **Pinggy** (zero-install SSH HTTPS), or a **Self-Hosted SSH Relay VPS**.
+- **Public IP + Automatic Let's Encrypt (`Certbot`) & Offline Local Domains**: Provision validated Nginx virtual hosts + auto-renewing Let's Encrypt certificates for public servers, or test offline with instant `.nip.io` / local-hosts virtual hosts.
 - **Strict CSP & Cloudflare Edge Doctor**: Automatically detects Content-Security-Policy conflicts with Cloudflare Web Analytics (`beacon.min.js`) and guides you through clean fixes ([see Cloudflare CSP Guide](./docs/CLOUDFLARE_CSP_GUIDE.md)).
-- **Survives Closing CloudLab & Reboots**: Because Docker containers (`restart: unless-stopped`), `cloudflared`, `ufw`, swapfile, and egress isolation run as persistent Ubuntu systemd services, closing the CloudLab window keeps your staged domain live, and restarting the Droplet recovers it automatically.
+- **Survives Closing CloudLab & Reboots**: Because Docker containers (`restart: unless-stopped`), tunnel daemons, `ufw`, swapfile, and egress isolation run as persistent Ubuntu systemd services, closing or updating CloudLab keeps your staged domain live.
+
+### 4. Automatic OTA Updates (Ed25519 Signed) & Changelog
+- Automatically checks `OtienoOdu/CloudLab` GitHub Releases on launch and every 6 hours via `latest.json`, streams Ed25519-verified updates in the background, renders the full release changelog in-app, and performs passive upgrades preserving your CLI/MCP component selections while running VMs stay online.
 
 ### 4. DigitalOcean Pre-Flight Audit & Production Export
 - Validate that your local Ubuntu staging stack is production-ready before paying for cloud infrastructure: checks systemd persistence, container health, swap, firewall, open ports, and environment hygiene, and exports a standalone `deploy-digitalocean.sh` bundle.
@@ -111,14 +116,14 @@ flowchart TD
 
 1. **Install Oracle VirtualBox** (if not already installed): [Download VirtualBox](https://www.virtualbox.org/wiki/Downloads).
 2. **Download the Official Installer** from the [Releases page](https://github.com/OtienoOdu/CloudLab/releases/latest):
-   - `CloudLab_1.0.0_x64-setup.exe`
+   - `CloudLab_1.1.0_x64-setup.exe`
    - `SHA256SUMS.txt`
 3. **Verify Integrity (Recommended)**:
    ```powershell
-   Get-FileHash .\CloudLab_1.0.0_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\CloudLab_1.1.0_x64-setup.exe -Algorithm SHA256
    ```
    Compare the output against `SHA256SUMS.txt` from the release page.
-4. **Run `CloudLab_1.0.0_x64-setup.exe`**:
+4. **Run `CloudLab_1.1.0_x64-setup.exe`**:
    During setup, the **Choose CloudLab Components** page lets you choose which bundled tools to install:
    - **CloudLab Desktop Application** *(Required)* — Native Windows UI & virtualization manager
    - **CloudLab MCP Server (`cloudlab-mcp.exe`)** *(Recommended)* — Lets AI agents automate CloudLab
