@@ -2,6 +2,17 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.6.4] — AI Anti-Hallucination Fix, Live Desktop ↔ Mobile AI Sync & Android v1.6.4
+
+- **Fixed AI Simulated `[action ... -> executed: ...]` Hallucination (`ai.rs`)**:
+  - Root cause: `load_thread_turn_history` previously appended synthetic `[action \`tool\` (...) -> executed: ...]` lines directly inside past `TurnMsg::Assistant` text turns. Over multi-turn chats, reasoning models imitated that plain-text pattern instead of issuing real JSON tool calls — claiming a Droplet was provisioning when 0 tools actually ran.
+  - Fixed by never injecting synthetic `[action ...]` text into assistant turns (recording resolved approval outcomes in a separate `<system_audit_note>` user audit block with safe consecutive-turn coalescing), automatically stripping legacy `[action ...]` lines from existing SQLite threads so ongoing chats heal immediately, and adding a runtime anti-hallucination guardrail (`looks_like_hallucinated_tool_execution`) that rejects simulated action text and automatically retries with a strict corrective instruction.
+- **Real-Time Desktop ↔ Mobile AI & Fleet Sync (`AiChatPanel.tsx`, `mobile_bridge.rs`, `notifier.rs`, `MobileApp.tsx`)**:
+  - Desktop `AiChatPanel` now reloads the active thread whenever opened AND listens for external/mobile `done` and `tool_done` events to immediately display prompts sent from Mobile and refresh Droplets/Projects/Domains in real time.
+  - Desktop AI turns now broadcast live WebSocket `"refresh"` events back to Mobile Companion so both screens stay in lockstep.
+- **Verified Tool Execution Traces in Mobile Companion (`CloudLab-Companion-v1.6.4-android.apk`, `versionCode 6`)**:
+  - Mobile AI chat bubbles now render collapsible verified tool execution traces (`Executed N real CloudLab tool(s)`) matching Desktop, and refresh Fleet/Overview automatically after every AI turn.
+
 ## [1.6.3] — AI Project Attach (Folder / ZIP / .env), One-Shot Droplet Deploy & SubQ AI Support
 
 - **Native Project Folder, ZIP & `.env` Attach Inside CloudLab AI Chat**: Added **Attach Folder**, **Attach ZIP**, and **`.env`** picker buttons right inside the Ask AI composer (`AiChatPanel.tsx`). Attached folders and ZIP archives are scanned read-only (zero code runs on Windows) with live framework/file preview chips, and attached `.env` files are loaded directly from disk into CloudLab's DPAPI vault without secret values ever entering chat or leaving your PC to the LLM.
