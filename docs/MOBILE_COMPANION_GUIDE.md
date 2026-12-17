@@ -6,11 +6,11 @@ Monitor and control your **CloudLab Desktop** workstation and local Ubuntu Dropl
 
 Download and install the signed Android APK directly from this repository or GitHub Releases:
 
-- **Direct APK**: [`mobile/CloudLab-Companion-v1.5.0-android.apk`](../mobile/CloudLab-Companion-v1.5.0-android.apk) (`SHA-256: 0e5b96ceee4de25704ddcc1f9529b62895b2cb34095d1e2b4a51630bca1d15c9`)
+- **Direct APK**: [`mobile/CloudLab-Companion-v1.6.0-android.apk`](../mobile/CloudLab-Companion-v1.6.0-android.apk) (`SHA-256: 0d809b9b0ed8e43fb0bf314c52158c6a221d930ec7ca1620598ac6084770d18d`)
 - **GitHub Releases**: https://github.com/OtienoOdu/CloudLab/releases/latest
 - **Or install via ADB**:
   ```powershell
-  adb install mobile/CloudLab-Companion-v1.5.0-android.apk
+  adb install mobile/CloudLab-Companion-v1.6.0-android.apk
   ```
 
 > **iOS Users**: You can either open your Desktop's Mobile Bridge URL in Safari and tap **Share -> Add to Home Screen** (embedded PWA), or build the native Xcode project in [`mobile-app/ios`](../mobile-app/ios) on macOS (`cd mobile-app && npm install && npm run ios:sync && cd ios/App && pod install && npx cap open ios`).

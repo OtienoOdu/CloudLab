@@ -2,6 +2,11 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.6.0] — Cross-Device OS Notifications with Sound (Windows + Android Background Alerts)
+
+- **Native Windows 10/11 OS Notifications with Sound (`notifier.rs`)**: Real Droplet events (created, SSH ready, started, stopped, rebooted, destroyed, errors), deployments, tunnels, snapshots, AI approvals, and incoming mobile pairing requests now pop up in Windows Action Center with real Windows notification sounds — even while using another app. Configure **Windows OS Notifications**, **Play Notification Sound**, **Only when unfocused**, and test both Desktop & paired phones in 1 click from **Settings**.
+- **Native Android Notification Channels & Background Alerts (`AndroidNotifierPlugin.java` + `CloudLabAlertService.java`)**: CloudLab Mobile now receives real-time signed WebSocket alerts from Desktop and triggers heads-up Android notifications with sound & vibration across dedicated channels (**Droplets & Deployments**, **Errors & Critical Alerts**, **CloudLab AI & Security**) — even while you're in other apps or the screen is off. Includes toggles for **System Notifications**, **Sound & Vibration**, **Background Alerts**, and a **Test Alert** button inside **Activity -> Notifications & Sound**.
+
 ## [1.5.0] — Native Android In-App OTA Updates & Unified Offline Poppins Typography
 
 - **Native Android In-App OTA Auto-Updater (`AndroidUpdaterPlugin.java` + `android-latest.json`)**: CloudLab Mobile for Android now checks `OtienoOdu/CloudLab` GitHub Releases automatically on launch and via **Activity -> App Updates (OTA)**, displays an in-app update banner and rendered Markdown changelog, streams the APK directly from GitHub with live progress, verifies its **SHA-256** digest natively in Java before launching Android's in-place package installer, and guides you through the one-time "Install unknown apps" permission when needed.
