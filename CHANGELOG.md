@@ -2,6 +2,12 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.6.3] — AI Project Attach (Folder / ZIP / .env), One-Shot Droplet Deploy & SubQ AI Support
+
+- **Native Project Folder, ZIP & `.env` Attach Inside CloudLab AI Chat**: Added **Attach Folder**, **Attach ZIP**, and **`.env`** picker buttons right inside the Ask AI composer (`AiChatPanel.tsx`). Attached folders and ZIP archives are scanned read-only (zero code runs on Windows) with live framework/file preview chips, and attached `.env` files are loaded directly from disk into CloudLab's DPAPI vault without secret values ever entering chat or leaving your PC to the LLM.
+- **Hardened One-Shot AI Droplet Creation & Full-Stack Deployment (`stage_app`)**: Upgraded `deploy_or_stage_project(action="stage_app")` so CloudLab AI can accept either a Windows project folder OR a `.zip` archive, fail-fast validate paths before touching VirtualBox, create a new Ubuntu Droplet with custom CPU/RAM/disk (or automatically boot a stopped Droplet and wait for SSH), provision 2 GB swap + UFW/RFC1918 egress isolation, import/sync the project, encrypt any `.env`, run Pre-Build Doctor, and deploy the stack end-to-end.
+- **First-Class SubQ AI Provider & Reasoning-Model `temperature` Compatibility Fix**: Added **SubQ AI (Savant)** as a host-pinned official provider (`https://api.subq.ai/v1`, models `subq-savant-latest` & `subq-savant-1.4`). Fixed `Unsupported value: 'temperature' must be 1` HTTP 400 errors on SubQ Savant, OpenAI reasoning models (`o1`, `o3`, `o4`, `gpt-5`), and strict OpenAI-compatible gateways by automatically omitting `temperature` for fixed-temperature models and adding a transparent single-retry fallback if any custom gateway rejects `temperature`.
+
 ## [1.6.2] — Critical SQLite Deadlock Fix, Fast Parallel Sync & SSH Key Auto-Dedup
 
 - **Fixed App Hang / Frozen Buttons / Infinite Sync & Monitoring `Sampling...` Deadlock**: Resolved a re-entrant `std::sync::Mutex<Connection>` deadlock in `db.rs::log_activity` (which held the SQLite lock while calling `notifier::dispatch_activity_event` -> `hub.db.get_settings()`). The DB lock is now explicitly released before notification dispatch, and notifications dispatch asynchronously on a detached worker thread so every command returns immediately and notifications fire reliably.

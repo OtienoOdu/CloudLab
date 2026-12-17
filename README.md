@@ -2,7 +2,7 @@
 
 **Native Windows Desktop Cloud Infrastructure Simulator & Local Full-Stack Deployment Platform**
 
-[![Release](https://img.shields.io/badge/release-v1.6.2-7C3AED?style=flat-square)](https://github.com/OtienoOdu/CloudLab/releases/latest)
+[![Release](https://img.shields.io/badge/release-v1.6.3-7C3AED?style=flat-square)](https://github.com/OtienoOdu/CloudLab/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%2B%20Android%20Companion-0078D6?style=flat-square)](https://github.com/OtienoOdu/CloudLab/releases/latest)
 [![Virtualization](https://img.shields.io/badge/engine-VirtualBox%20%2B%20Ubuntu%20LTS-E95420?style=flat-square)](https://www.virtualbox.org/)
 [![MCP Ready](https://img.shields.io/badge/AI%20Agents-MCP%20Server%20(28%20Tools)-10B981?style=flat-square)](./docs/MCP_GUIDE.md)
@@ -10,7 +10,7 @@
 
 > **Build, deploy, stage on real HTTPS domains, break, monitor, and debug real Ubuntu Server virtual machines locally on your PC — with zero cloud billing.**
 
-**[Download CloudLab v1.6.2 for Windows x64 + Android APK](https://github.com/OtienoOdu/CloudLab/releases/latest)** · **[Mobile Companion Guide](./docs/MOBILE_COMPANION_GUIDE.md)** · **[MCP & AI Agent Guide](./docs/MCP_GUIDE.md)** · **[Security Policy](./SECURITY.md)** · **[Source Code (`CloudLab-Dev`)](https://github.com/OtienoOdu/CloudLab-Dev)**
+**[Download CloudLab v1.6.3 for Windows x64 + Android APK](https://github.com/OtienoOdu/CloudLab/releases/latest)** · **[Mobile Companion Guide](./docs/MOBILE_COMPANION_GUIDE.md)** · **[MCP & AI Agent Guide](./docs/MCP_GUIDE.md)** · **[Security Policy](./SECURITY.md)** · **[Source Code (`CloudLab-Dev`)](https://github.com/OtienoOdu/CloudLab-Dev)**
 
 ---
 
@@ -121,15 +121,15 @@ flowchart TD
 
 1. **Install Oracle VirtualBox** (if not already installed): [Download VirtualBox](https://www.virtualbox.org/wiki/Downloads).
 2. **Download the Official Installer** from the [Releases page](https://github.com/OtienoOdu/CloudLab/releases/latest):
-   - `CloudLab_1.6.2_x64-setup.exe` *(Windows Desktop Installer)*
+   - `CloudLab_1.6.3_x64-setup.exe` *(Windows Desktop Installer)*
    - `CloudLab-Companion-v1.6.0-android.apk` *(Optional Native Android Mobile Companion)*
    - `SHA256SUMS.txt`
 3. **Verify Integrity (Recommended)**:
    ```powershell
-   Get-FileHash .\CloudLab_1.6.2_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\CloudLab_1.6.3_x64-setup.exe -Algorithm SHA256
    ```
    Compare the output against `SHA256SUMS.txt` from the release page.
-4. **Run `CloudLab_1.6.2_x64-setup.exe`**:
+4. **Run `CloudLab_1.6.3_x64-setup.exe`**:
    During setup, the **Choose CloudLab Components** page lets you choose which bundled tools to install:
    - **CloudLab Desktop Application** *(Required)* — Native Windows UI & virtualization manager
    - **CloudLab MCP Server (`cloudlab-mcp.exe`)** *(Recommended)* — Lets AI agents automate CloudLab
