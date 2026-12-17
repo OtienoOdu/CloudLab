@@ -2,6 +2,12 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.6.2] — Critical SQLite Deadlock Fix, Fast Parallel Sync & SSH Key Auto-Dedup
+
+- **Fixed App Hang / Frozen Buttons / Infinite Sync & Monitoring `Sampling...` Deadlock**: Resolved a re-entrant `std::sync::Mutex<Connection>` deadlock in `db.rs::log_activity` (which held the SQLite lock while calling `notifier::dispatch_activity_event` -> `hub.db.get_settings()`). The DB lock is now explicitly released before notification dispatch, and notifications dispatch asynchronously on a detached worker thread so every command returns immediately and notifications fire reliably.
+- **Fixed `UNIQUE constraint failed: ssh_keys.name` When Creating Droplets**: Added `ensure_unique_ssh_key_name` auto-deduplication (`-2`, `-3`, ...) so recreating a Droplet with a previously used hostname never collides with leftover SSH keys, plus automatic cleanup of orphaned `.pem` files on error.
+- **4x Faster Parallel `Sync VMs` & Timeout Safety**: Parallelized all 4 `VBoxManage` probes inside `detect_status` (`tokio::join!`) and concurrent Droplet reconciliation inside `sync_droplets_state` (`join_all`), tightened `showvminfo` timeout to `8s`, and wrapped the UI Sync button in a `try/finally` + `15s` timeout guard.
+
 ## [1.6.1] — Stuck Booting/Provisioning Recovery & VirtualBox Auto-Reconciliation
 
 - **Automatic Startup & Sync Reconciliation for Orphaned Transient VMs**: Fixed an issue where closing CloudLab, restarting Windows, or hitting a VirtualBox start error could leave a Droplet permanently wedged in `Booting`, `WaitingForSsh`, `Provisioning`, or `Creating`. CloudLab now tracks live tasks via `ProvisionCoordinator::is_active` and automatically reconciles any orphaned transient Droplet against VirtualBox's actual runtime state (`running` -> `Running`, `poweroff`/`aborted`/`saved` -> `Stopped`, missing -> `Error`) on startup and whenever **Sync VMs** is clicked.
