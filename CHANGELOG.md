@@ -2,6 +2,12 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.6.1] — Stuck Booting/Provisioning Recovery & VirtualBox Auto-Reconciliation
+
+- **Automatic Startup & Sync Reconciliation for Orphaned Transient VMs**: Fixed an issue where closing CloudLab, restarting Windows, or hitting a VirtualBox start error could leave a Droplet permanently wedged in `Booting`, `WaitingForSsh`, `Provisioning`, or `Creating`. CloudLab now tracks live tasks via `ProvisionCoordinator::is_active` and automatically reconciles any orphaned transient Droplet against VirtualBox's actual runtime state (`running` -> `Running`, `poweroff`/`aborted`/`saved` -> `Stopped`, missing -> `Error`) on startup and whenever **Sync VMs** is clicked.
+- **Working Cancel Provisioning & Boot Rollback**: `cancel_droplet_provisioning` now cancels live boot/provisioning tasks AND recovers orphaned stuck VMs cleanly (powering off stuck booting VMs if needed and updating SQLite + UI immediately). `start_droplet` and AI `control_droplet("start")` now roll back status on `VBoxManage startvm` failure, detect mid-boot VirtualBox crashes early instead of hanging 90s, and support cancellation.
+- **UI Recovery Controls**: Added a **Sync State** button next to **Cancel Provisioning** during transient states and enabled the **Start** button for Droplets in `error` state.
+
 ## [1.6.0] — Cross-Device OS Notifications with Sound (Windows + Android Background Alerts)
 
 - **Native Windows 10/11 OS Notifications with Sound (`notifier.rs`)**: Real Droplet events (created, SSH ready, started, stopped, rebooted, destroyed, errors), deployments, tunnels, snapshots, AI approvals, and incoming mobile pairing requests now pop up in Windows Action Center with real Windows notification sounds — even while using another app. Configure **Windows OS Notifications**, **Play Notification Sound**, **Only when unfocused**, and test both Desktop & paired phones in 1 click from **Settings**.
