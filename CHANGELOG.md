@@ -2,6 +2,21 @@
 
 All notable changes to **CloudLab** are documented in this file.
 
+## [1.7.0] — Multi-Disk VM Storage Picker & Detailed Domains, DNS & HTTPS Learning Course
+
+- **Save Droplets on Any Local Disk (`system.rs`, `provisioner.rs`, `CreateDropletPage.tsx`, `DropletDetailPage.tsx`)**:
+  - Added host drive discovery (`list_host_disks`) showing every mounted local drive (`C:\`, `D:\`, `E:\`, etc.) with volume label, filesystem, free/total space bars, `Primary OS` vs `Secondary Disk` badges, and a **Browse Folder** picker right inside **Create Droplet → Step 3 (Resources)**.
+  - Persists per-Droplet `storage_dir` in SQLite, creates VirtualBox `--basefolder`, `disk.vdi`, and `cidata.iso` on the selected drive, validates free disk space on that specific target drive in real time, supports optional *"Also set as my default VM storage location"*, displays the VM disk path on **Droplet Detail**, supports `storageDir` in CloudLab AI / MCP / CLI, and cleans up files on the Droplet's exact disk when deleted.
+- **Comprehensive Domains, DNS & HTTPS Learning Course (`catalog.ts`, `LearningLabPage.tsx`, `learning.rs`)**:
+  - Added 6 detailed lessons under **Domains, DNS & HTTPS** with interactive concept cards, traffic flow architecture diagrams, DNS record reference tables (`A`, `AAAA`, `CNAME`, `TXT`, `NS`, `CAA`), error-fixing playbooks (`NXDOMAIN`, `502`, `522`/`530`, `ERR_TOO_MANY_REDIRECTS`, CSP beacon, WebSocket upgrade), and live Ubuntu VM validations:
+    1. *Domain Anatomy, Registrars & DNS Records*
+    2. *Nginx Virtual Hosts, Host Headers & Multi-Domain Routing*
+    3. *Local VM Staging: Cloudflare Tunnel vs Public IP vs Zero-Cloudflare Tunnels*
+    4. *HTTPS, TLS Certificates, Let's Encrypt & Cloudflare SSL Modes*
+    5. *Connecting Domains From Any Registrar (Cloudflare, Namecheap, GoDaddy, Porkbun, Route 53)*
+    6. *Domain Diagnostics, Fixing 502/522/SSL Errors & Security Hardening*
+  - Added the hands-on **Domain Virtual Host & API Path Routing** challenge validated against live Nginx Host-header routing inside Ubuntu.
+
 ## [1.6.4] — AI Anti-Hallucination Fix, Live Desktop ↔ Mobile AI Sync & Android v1.6.4
 
 - **Fixed AI Simulated `[action ... -> executed: ...]` Hallucination (`ai.rs`)**:
